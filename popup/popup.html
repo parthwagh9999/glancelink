@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>GlanceLink</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <div class="app" style="min-height:360px">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div><h1>GlanceLink</h1><span class="sub">Instant Floating Link Preview</span></div>
+      </div>
+      <label class="switch" title="Enable GlanceLink"><input type="checkbox" id="enabledToggle"><span class="slider"></span></label>
+    </header>
+
+    <div class="notice-banner hidden" id="internalBanner">Unavailable on Chrome internal pages. Open any website to preview links.</div>
+
+    <section class="card col">
+      <span class="section-label">How to Preview</span>
+      <div class="segmented" id="trigGroup">
+        <button class="seg-btn" data-t="alt_hover">Alt + Hover</button>
+        <button class="seg-btn" data-t="alt_click">Alt + Click</button>
+        <button class="seg-btn" data-t="shift_hover">Shift + Hover</button>
+      </div>
+      <div class="row" style="font-size:12px">
+        <span>Always open in clean Reader Mode</span>
+        <label class="switch"><input type="checkbox" id="readerToggle"><span class="slider"></span></label>
+      </div>
+      <div class="row" style="font-size:12px">
+        <span>Reader Font Size</span>
+        <div class="segmented" id="fontGroup" style="width:150px">
+          <button class="seg-btn" data-fs="13">13px</button>
+          <button class="seg-btn" data-fs="15">15px</button>
+          <button class="seg-btn" data-fs="17">17px</button>
+        </div>
+      </div>
+      <div class="row" style="font-size:12px">
+        <span>Card Theme</span>
+        <div class="segmented" id="themeGroup" style="width:150px">
+          <button class="seg-btn" data-th="auto">Auto</button>
+          <button class="seg-btn" data-th="light">Light</button>
+          <button class="seg-btn" data-th="dark">Dark</button>
+        </div>
+      </div>
+      <button class="btn" id="muteSiteBtn">Mute on This Website</button>
+    </section>
+
+    <section class="card col">
+      <div class="row">
+        <span class="section-label" style="margin:0">Muted Domains</span>
+        <button class="btn btn-ghost btn-xs" id="clearMutedBtn">Clear All</button>
+      </div>
+      <div class="row-wrap" id="mutedList"></div>
+    </section>
+
+    <footer class="footer">
+      <button class="btn btn-ghost btn-xs" id="resetBtn">Reset Defaults</button>
+      <span>Esc closes · D docks · R reader</span>
+    </footer>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
